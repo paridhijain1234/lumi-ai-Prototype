@@ -14,7 +14,355 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      demand_forecasts: {
+        Row: {
+          actual_quantity: number | null
+          created_at: string
+          forecast_date: string
+          forecast_quantity: number
+          historical_quantity: number
+          id: string
+          is_demo: boolean
+          model_type: string
+          product_id: string | null
+          store_id: string
+        }
+        Insert: {
+          actual_quantity?: number | null
+          created_at?: string
+          forecast_date: string
+          forecast_quantity?: number
+          historical_quantity?: number
+          id?: string
+          is_demo?: boolean
+          model_type?: string
+          product_id?: string | null
+          store_id: string
+        }
+        Update: {
+          actual_quantity?: number | null
+          created_at?: string
+          forecast_date?: string
+          forecast_quantity?: number
+          historical_quantity?: number
+          id?: string
+          is_demo?: boolean
+          model_type?: string
+          product_id?: string | null
+          store_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demand_forecasts_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "inventory"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "demand_forecasts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      devices: {
+        Row: {
+          assigned_staff_id: string | null
+          battery_level: number
+          connectivity_status: string
+          created_at: string
+          device_code: string
+          device_state: string
+          firmware_version: string
+          id: string
+          is_demo: boolean
+          last_sync_at: string
+          status: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_staff_id?: string | null
+          battery_level?: number
+          connectivity_status?: string
+          created_at?: string
+          device_code: string
+          device_state?: string
+          firmware_version?: string
+          id?: string
+          is_demo?: boolean
+          last_sync_at?: string
+          status?: string
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_staff_id?: string | null
+          battery_level?: number
+          connectivity_status?: string
+          created_at?: string
+          device_code?: string
+          device_state?: string
+          firmware_version?: string
+          id?: string
+          is_demo?: boolean
+          last_sync_at?: string
+          status?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "devices_assigned_staff_id_fkey"
+            columns: ["assigned_staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "devices_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          created_at: string
+          description: string
+          device_id: string | null
+          event_type: string
+          id: string
+          is_simulated: boolean
+          occurred_at: string
+          priority: string
+          resolved_at: string | null
+          source: string
+          status: string
+          store_id: string
+          suggested_action: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          device_id?: string | null
+          event_type: string
+          id?: string
+          is_simulated?: boolean
+          occurred_at?: string
+          priority?: string
+          resolved_at?: string | null
+          source?: string
+          status?: string
+          store_id: string
+          suggested_action: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          device_id?: string | null
+          event_type?: string
+          id?: string
+          is_simulated?: boolean
+          occurred_at?: string
+          priority?: string
+          resolved_at?: string | null
+          source?: string
+          status?: string
+          store_id?: string
+          suggested_action?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory: {
+        Row: {
+          average_daily_demand: number
+          category: string
+          created_at: string
+          current_stock: number
+          id: string
+          product_name: string
+          reorder_threshold: number
+          sku: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          average_daily_demand?: number
+          category: string
+          created_at?: string
+          current_stock?: number
+          id?: string
+          product_name: string
+          reorder_threshold?: number
+          sku: string
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          average_daily_demand?: number
+          category?: string
+          created_at?: string
+          current_stock?: number
+          id?: string
+          product_name?: string
+          reorder_threshold?: number
+          sku?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recommendations: {
+        Row: {
+          created_at: string
+          description: string
+          event_id: string | null
+          id: string
+          recommendation_type: string
+          status: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          event_id?: string | null
+          id?: string
+          recommendation_type: string
+          status?: string
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          event_id?: string | null
+          id?: string
+          recommendation_type?: string
+          status?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recommendations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "recommendations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      staff: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          role: string
+          status: string
+          store_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          role?: string
+          status?: string
+          store_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          role?: string
+          status?: string
+          store_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stores: {
+        Row: {
+          created_at: string
+          id: string
+          location: string
+          name: string
+          operating_hours: string
+          store_code: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          location: string
+          name: string
+          operating_hours?: string
+          store_code: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+          operating_hours?: string
+          store_code?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
